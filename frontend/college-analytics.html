@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Analytics - PlacementPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blue-primary': '#4F9CF9',
+                        'blue-secondary': '#6366f1',
+                        'gray-light': '#f8fafc',
+                        'text-gray': '#64748b',
+                        'text-dark': '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="dashboard-styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center">
+                        <div class="bg-blue-primary text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-chart-line text-sm"></i>
+                        </div>
+                        <span class="text-xl font-semibold text-text-dark">PlacementPro</span>
+                    </div>
+                    <div class="flex space-x-1">
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium bg-blue-primary text-white">
+                            <i class="fas fa-chart-bar mr-2"></i>College Analytics
+                        </a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-user-graduate mr-2"></i>Student Analyzer
+                        </a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-trending-up mr-2"></i>Company Trends
+                        </a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-robot mr-2"></i>AI Add-ons
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header Section -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-text-dark">College Analytics</h1>
+                    <p class="text-text-gray mt-1">Comprehensive placement insights and trend analysis</p>
+                </div>
+                <button class="bg-gray-100 hover:bg-gray-200 text-text-dark px-4 py-2 rounded-lg text-sm font-medium">
+                    Back to Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Analytics Filters -->
+        <div class="bg-white rounded-lg shadow-sm border mb-8">
+            <div class="p-6">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-filter text-blue-primary mr-3"></i>
+                    <h2 class="text-lg font-semibold text-text-dark">Analytics Filters</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-text-gray mb-2">Select College</label>
+                        <select id="collegeSelect" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent">
+                            <option>Choose college...</option>
+                            <option>MIT College of Engineering</option>
+                            <option>Delhi Technological University</option>
+                            <option>Pune Institute of Technology</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-text-gray mb-2">Branch</label>
+                        <select id="branchSelect" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent">
+                            <option>Select branch...</option>
+                            <option>Computer Science</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                            <option>Chemical</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-text-gray mb-2">Academic Year</label>
+                        <select id="yearSelect" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-primary focus:border-transparent">
+                            <option>Select year...</option>
+                            <option>2024</option>
+                            <option>2023</option>
+                            <option>2022</option>
+                            <option>2021</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex items-end">
+                        <button id="analyzeBtn" class="w-full bg-blue-primary hover:bg-blue-600 text-white px-6 py-2 rounded-md font-medium">
+                            <i class="fas fa-search mr-2"></i>Analyze
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="compareMode" class="mr-2 text-blue-primary focus:ring-blue-primary">
+                        <span class="text-sm text-text-gray">Compare Mode</span>
+                    </label>
+                    <button class="text-blue-primary hover:text-blue-600 text-sm font-medium">
+                        <i class="fas fa-download mr-1"></i>Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8">
+                    <a href="#" class="border-b-2 border-blue-primary text-blue-primary py-2 px-1 font-medium text-sm" id="overviewTab">
+                        Overview
+                    </a>
+                    <a href="#" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-2 px-1 font-medium text-sm" id="placementsTab">
+                        Placements
+                    </a>
+                    <a href="#" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-2 px-1 font-medium text-sm" id="recruitersTab">
+                        Recruiters
+                    </a>
+                    <a href="#" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-2 px-1 font-medium text-sm" id="skillsTab">
+                        Skills
+                    </a>
+                    <a href="#" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-2 px-1 font-medium text-sm" id="insightsTab">
+                        AI Insights
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 metric-grid">
+            <!-- Average CTC Card -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 metric-card fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm text-text-gray">Average CTC</div>
+                    <div class="p-2 bg-yellow-100 rounded-lg">
+                        <i class="fas fa-dollar-sign text-yellow-600"></i>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-blue-600 metric-value">₹25.5L</div>
+                <div class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-arrow-up mr-1"></i>+12% from last year
+                </div>
+            </div>
+
+            <!-- Placement Rate Card -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 metric-card fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm text-text-gray">Placement Rate</div>
+                    <div class="p-2 bg-green-100 rounded-lg">
+                        <i class="fas fa-percentage text-green-600"></i>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-green-600 metric-value">92%</div>
+                <div class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-arrow-up mr-1"></i>+3% from last year
+                </div>
+            </div>
+
+            <!-- Students Placed Card -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 metric-card fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm text-text-gray">Students Placed</div>
+                    <div class="p-2 bg-purple-100 rounded-lg">
+                        <i class="fas fa-users text-purple-600"></i>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-purple-600 metric-value">1,250</div>
+                <div class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-arrow-up mr-1"></i>+6% from last year
+                </div>
+            </div>
+
+            <!-- Top Package Card -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 metric-card fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm text-text-gray">Top Package</div>
+                    <div class="p-2 bg-orange-100 rounded-lg">
+                        <i class="fas fa-trophy text-orange-600"></i>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-orange-600 metric-value">₹180L</div>
+                <div class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-arrow-up mr-1"></i>+25% from last year
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tabContent">
+            <!-- Overview Tab Content -->
+            <div id="overviewContent" class="tab-content active">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 chart-grid">
+                    <!-- Placement Trends Chart -->
+                    <div class="bg-white rounded-lg shadow-sm border p-6">
+                        <h3 class="text-lg font-semibold text-text-dark mb-6">Placement Trends (5 Years)</h3>
+                        <div class="h-80">
+                            <canvas id="placementTrendsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Branch-wise Placement Rate Chart -->
+                    <div class="bg-white rounded-lg shadow-sm border p-6">
+                        <h3 class="text-lg font-semibold text-text-dark mb-6">Branch-wise Placement Rate</h3>
+                        <div class="h-80">
+                            <canvas id="branchPlacementChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recruiters Tab Content -->
+            <div id="recruitersContent" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-2xl font-bold text-text-dark mb-2">Top Recruiters</h3>
+                    <p class="text-text-gray mb-8">Companies with highest hiring numbers and packages</p>
+                    
+                    <div class="space-y-4">
+                        <!-- Microsoft -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors recruiter-item">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    1
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">Microsoft</h4>
+                                    <p class="text-text-gray text-sm">45 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹35.5L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+
+                        <!-- Google -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    2
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">Google</h4>
+                                    <p class="text-text-gray text-sm">38 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹42.2L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+
+                        <!-- Amazon -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    3
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">Amazon</h4>
+                                    <p class="text-text-gray text-sm">52 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹28.8L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+
+                        <!-- TCS -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    4
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">TCS</h4>
+                                    <p class="text-text-gray text-sm">125 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹8.5L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+
+                        <!-- Infosys -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    5
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">Infosys</h4>
+                                    <p class="text-text-gray text-sm">95 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹9.2L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+
+                        <!-- Goldman Sachs -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">
+                                    6
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-dark text-lg">Goldman Sachs</h4>
+                                    <p class="text-text-gray text-sm">15 hires</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-600 font-bold text-lg">₹55L</p>
+                                <p class="text-text-gray text-sm">Avg CTC</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Tab Content -->
+            <div id="skillsContent" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-2xl font-bold text-text-dark mb-2">Skills in Demand</h3>
+                    <p class="text-text-gray mb-8">Most sought-after technical skills by employers</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Python -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">Python</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+15%</span>
+                                    <span class="text-text-gray">85%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Java -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">Java</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+8%</span>
+                                    <span class="text-text-gray">78%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+
+                        <!-- React -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">React</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+25%</span>
+                                    <span class="text-text-gray">72%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 72%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Node.js -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">Node.js</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+20%</span>
+                                    <span class="text-text-gray">68%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+
+                        <!-- SQL -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">SQL</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+5%</span>
+                                    <span class="text-text-gray">82%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+
+                        <!-- AWS -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-text-dark">AWS</h4>
+                                <div class="flex space-x-4 text-sm">
+                                    <span class="text-green-600 font-medium">+30%</span>
+                                    <span class="text-text-gray">75%</span>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Tab Content -->
+            <div id="aiInsightsContent" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-chart-line text-blue-primary mr-3 text-xl"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold text-text-dark">AI-Powered Insights</h3>
+                            <p class="text-text-gray">Predictive analytics and recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Placement Forecast -->
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+                            <h4 class="text-lg font-semibold text-blue-700 mb-3">Placement Forecast</h4>
+                            <p class="text-text-dark leading-relaxed">
+                                Based on historical data, next year's placement rate is predicted to reach 
+                                <span class="font-bold text-blue-600">94-96%</span> with an average CTC increase of 
+                                <span class="font-bold text-blue-600">8-12%</span>.
+                            </p>
+                        </div>
+
+                        <!-- Skill Recommendations -->
+                        <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
+                            <h4 class="text-lg font-semibold text-green-700 mb-3">Skill Recommendations</h4>
+                            <p class="text-text-dark leading-relaxed">
+                                Students should focus on <span class="font-bold text-green-600">Cloud Computing</span>, 
+                                <span class="font-bold text-green-600">AI/ML</span>, and 
+                                <span class="font-bold text-green-600">Full-stack Development</span> for better placement opportunities in 2025.
+                            </p>
+                        </div>
+
+                        <!-- Market Trends -->
+                        <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-lg">
+                            <h4 class="text-lg font-semibold text-orange-700 mb-3">Market Trends</h4>
+                            <p class="text-text-dark leading-relaxed">
+                                Tech companies are increasing hiring by <span class="font-bold text-orange-600">15%</span> 
+                                while traditional sectors show <span class="font-bold text-orange-600">5% growth</span>. 
+                                Remote work options have increased offers by <span class="font-bold text-orange-600">23%</span>.
+                            </p>
+                        </div>
+
+                        <!-- Industry Analysis -->
+                        <div class="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-lg">
+                            <h4 class="text-lg font-semibold text-purple-700 mb-3">Industry Analysis</h4>
+                            <p class="text-text-dark leading-relaxed">
+                                <span class="font-bold text-purple-600">Product companies</span> offer 40% higher packages than service companies. 
+                                <span class="font-bold text-purple-600">Fintech and Healthcare</span> sectors show the fastest growth in recruitment.
+                            </p>
+                        </div>
+
+                        <!-- Recommendation Engine -->
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
+                            <h4 class="text-lg font-semibold text-indigo-700 mb-3">Strategic Recommendations</h4>
+                            <ul class="text-text-dark space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-indigo-600 mr-2 mt-1"></i>
+                                    Focus on building portfolios with real-world projects
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-indigo-600 mr-2 mt-1"></i>
+                                    Strengthen problem-solving skills through competitive programming
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-indigo-600 mr-2 mt-1"></i>
+                                    Obtain industry-relevant certifications (AWS, Google Cloud, etc.)
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-indigo-600 mr-2 mt-1"></i>
+                                    Participate in hackathons and open-source contributions
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePlacementTrendsChart();
+            initializeBranchPlacementChart();
+            initializeEventListeners();
+        });
+
+        // Placement Trends Chart
+        function initializePlacementTrendsChart() {
+            const ctx = document.getElementById('placementTrendsChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Placement Rate (%)',
+                        data: [65, 72, 78, 85, 92],
+                        borderColor: '#4F9CF9',
+                        backgroundColor: 'rgba(79, 156, 249, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#4F9CF9',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: 'white',
+                            bodyColor: 'white',
+                            cornerRadius: 8,
+                            padding: 12
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#64748b'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    elements: {
+                        point: {
+                            hoverBackgroundColor: '#4F9CF9'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Branch-wise Placement Rate Chart
+        function initializeBranchPlacementChart() {
+            const ctx = document.getElementById('branchPlacementChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['CSE: 95%', 'ECE: 88%', 'Mechanical: 75%', 'Civil: 68%', 'Chemical: 72%'],
+                    datasets: [{
+                        data: [95, 88, 75, 68, 72],
+                        backgroundColor: [
+                            '#4F9CF9',  // Blue for CSE
+                            '#22C55E',  // Green for ECE
+                            '#F59E0B',  // Orange for Mechanical
+                            '#EF4444',  // Red for Civil
+                            '#8B5CF6'   // Purple for Chemical
+                        ],
+                        borderWidth: 0,
+                        cutout: '60%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                },
+                                color: '#64748b'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: 'white',
+                            bodyColor: 'white',
+                            cornerRadius: 8,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Event Listeners
+        function initializeEventListeners() {
+            // Analyze button click
+            document.getElementById('analyzeBtn').addEventListener('click', function() {
+                const college = document.getElementById('collegeSelect').value;
+                const branch = document.getElementById('branchSelect').value;
+                const year = document.getElementById('yearSelect').value;
+                
+                if (college === 'Choose college...' || branch === 'Select branch...' || year === 'Select year...') {
+                    alert('Please select all filters before analyzing.');
+                    return;
+                }
+                
+                // Simulate data loading
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-search mr-2"></i>Analyze';
+                    this.disabled = false;
+                    // Here you would typically update the charts with new data
+                }, 2000);
+            });
+
+            // Tab switching
+            const tabs = [
+                { id: 'overviewTab', content: 'overviewContent' },
+                { id: 'placementsTab', content: 'placementsContent' },
+                { id: 'recruitersTab', content: 'recruitersContent' },
+                { id: 'skillsTab', content: 'skillsContent' },
+                { id: 'insightsTab', content: 'aiInsightsContent' }
+            ];
+            
+            tabs.forEach(tab => {
+                document.getElementById(tab.id).addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all tabs
+                    tabs.forEach(t => {
+                        const tabElement = document.getElementById(t.id);
+                        const contentElement = document.getElementById(t.content);
+                        
+                        tabElement.classList.remove('border-blue-primary', 'text-blue-primary');
+                        tabElement.classList.add('border-transparent', 'text-gray-500');
+                        
+                        if (contentElement) {
+                            contentElement.classList.add('hidden');
+                            contentElement.classList.remove('active');
+                        }
+                    });
+                    
+                    // Add active class to clicked tab and show content
+                    this.classList.remove('border-transparent', 'text-gray-500');
+                    this.classList.add('border-blue-primary', 'text-blue-primary');
+                    
+                    const activeContent = document.getElementById(tab.content);
+                    if (activeContent) {
+                        activeContent.classList.remove('hidden');
+                        activeContent.classList.add('active');
+                    }
+                });
+            });
+            
+            // Add placeholder content for Placements tab
+            const placementsContent = document.createElement('div');
+            placementsContent.id = 'placementsContent';
+            placementsContent.className = 'tab-content hidden';
+            placementsContent.innerHTML = `
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-2xl font-bold text-text-dark mb-2">Placement Statistics</h3>
+                    <p class="text-text-gray mb-8">Detailed placement analytics and trends</p>
+                    <div class="text-center py-12">
+                        <i class="fas fa-chart-bar text-4xl text-blue-primary mb-4"></i>
+                        <p class="text-text-gray">Placement analytics will be displayed here</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('tabContent').appendChild(placementsContent);
+
+            // Compare mode toggle
+            document.getElementById('compareMode').addEventListener('change', function() {
+                if (this.checked) {
+                    // Enable compare mode - you can add additional UI elements here
+                    console.log('Compare mode enabled');
+                } else {
+                    console.log('Compare mode disabled');
+                }
+            });
+        }
+
+        // Utility function to format numbers
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            }
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // Function to update metric cards with animation
+        function updateMetricCard(cardId, value, change) {
+            const card = document.getElementById(cardId);
+            if (card) {
+                const valueElement = card.querySelector('.text-3xl');
+                const changeElement = card.querySelector('.text-sm');
+                
+                // Animate value change
+                valueElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    valueElement.textContent = value;
+                    valueElement.style.transform = 'scale(1)';
+                }, 150);
+                
+                if (changeElement && change) {
+                    changeElement.textContent = change;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
